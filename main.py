@@ -147,14 +147,16 @@ for cx in (624, 781, 943):
     rrect(cx-58, 648, 116, 120, 12, MINTD); rrect(cx-48, 658, 96, 100, 10, MINT)
     circ(cx+38, 708, 9, YEL)
 rrect(528, 414, 520, 46, 14, INK); rrect(534, 418, 514, 34, 12, CREAM)  # countertop
-# hanging pans / shelf hints (no labels)
-line(640, 92, 990, 92, 10, WOOD)
-for cx, col in ((690, RED), (790, YEL), (890, MINT)):
-    line(cx, 92, cx, 122, 6, INK); circ(cx, 158, 38, INK); circ(cx, 158, 32, col)
-    circ(cx, 158, 20, C("e8edf2"))
+# shelf with plain snack jars (no labels)
+line(620, 196, 1000, 196, 12, INK); line(620, 192, 1000, 192, 8, WOOD)
+for jx, jw, jh, col in ((648, 64, 84, C("e58bb1")), (742, 56, 68, YEL), (828, 70, 92, MINT), (930, 58, 72, RED)):
+    rrect(jx, 192-jh, jw, jh, 14, INK); rrect(jx+5, 197-jh, jw-10, jh-8, 10, col)
+    rrect(jx+8, 184-jh, jw-16, 16, 6, INK)
+    ellipse(jx+jw*0.32, 192-jh*0.55, 7, jh*0.26, WHITE, a=110)
 
-# flashlight beam onto the cookie jar (drawn over bg, under actors)
-poly([(452, 512), (742, 268), (842, 392)], YEL, a=70)
+# headlamp beam onto the cookie jar (pale cone, over bg, under actors)
+poly([(486, 322), (770, 252), (880, 410), (560, 452)], C("fff2b0"), a=52)
+poly([(486, 340), (800, 300), (856, 392), (540, 420)], C("fff8d0"), a=46)
 
 # cookie jar, tipped toward raccoon, lid off
 ellipse(872, 392, 92, 26, INK)
@@ -164,13 +166,13 @@ ellipse(872, 252, 80, 24, INK); ellipse(872, 250, 70, 18, C("8fc7d6"))
 cookie(812, 246, 30, 0.8)                       # one escaping the top
 ellipse(742, 404, 46, 16, INK); ellipse(742, 400, 40, 13, RED)   # lid on counter
 circ(742, 388, 11, INK); circ(742, 388, 8, YEL)
-# snack loot on counter: cheese, donut, cupcake
-poly([(952, 408), (1010, 372), (1010, 408)], YEL)
-for hx, hy, hr in ((982, 396, 8), (1000, 404, 6)):
-    circ(hx, hy, hr, C("e0aa2e"))
-circ(640, 398, 30, INK); circ(640, 398, 25, C("e58bb1")); circ(640, 398, 10, CREAM)
-for dx, dy, col in ((-14, -8, WHITE), (12, -12, YEL), (4, 12, BLUE), (-8, 14, RED)):
-    line(640+dx, 398+dy, 646+dx, 402+dy, 5, col)
+# snack loot on counter: donut + cupcake beside the jar
+circ(978, 392, 27, INK); circ(978, 392, 22, C("e58bb1")); circ(978, 392, 9, CREAM)
+for dx, dy, col in ((-12, -7, WHITE), (10, -10, YEL), (3, 11, BLUE), (-7, 12, RED)):
+    line(978+dx, 392+dy, 984+dx, 396+dy, 5, col)
+poly([(596, 414), (608, 374), (648, 374), (660, 414)], INK)
+poly([(602, 410), (612, 380), (644, 380), (654, 410)], C("e0aa6a"))
+circ(628, 368, 26, INK); circ(628, 364, 21, C("fff3d6")); circ(628, 342, 11, RED)
 cookie(706, 402, 24, 1.7)
 
 # ladder the dog is helpfully steadying
@@ -183,11 +185,11 @@ for t in (0.14, 0.32, 0.50, 0.68, 0.86):
 
 # ---------------- dog ----------------
 # wagging tail + motion arcs
-arc(88, 700, 120, -2.5, -0.7, 10, WHITE)
-arc(88, 700, 152, -2.4, -0.85, 10, WHITE)
-path([(196, 762), (120, 720), (76, 636)], 52, INK)
-path([(196, 762), (120, 720), (76, 636)], 38, GOLD)
-circ(76, 630, 24, CREAM)
+arc(150, 726, 104, -2.6, -1.15, 10, WHITE)
+arc(150, 726, 134, -2.55, -1.3, 10, WHITE)
+path([(200, 772), (116, 756), (70, 682)], 54, INK)
+path([(200, 772), (116, 756), (70, 682)], 40, GOLD)
+circ(68, 674, 26, INK); circ(68, 674, 20, CREAM)
 # legs / feet
 for lx in (238, 360):
     ol_ellipse(lx, 862, 52, 66, GOLDD)
@@ -197,20 +199,24 @@ for lx in (238, 360):
 # body
 ol_ellipse(300, 706, 150, 178, GOLD, rot=0.08)
 ellipse(322, 742, 92, 126, CREAM, rot=0.08)
-# left arm: big thumbs-up to the viewer
-path([(196, 640), (128, 566), (104, 486)], 62, INK)
-path([(196, 640), (128, 566), (104, 486)], 46, GOLD)
-circ(102, 472, 40, INK); circ(102, 472, 33, GOLD)
-line(118, 452, 132, 398, 34, INK); line(118, 452, 132, 398, 23, GOLD)  # thumb
-circ(134, 392, 17, INK); circ(134, 392, 12, GOLD)
-for i, fx in enumerate((78, 98, 118)):
-    arc(fx, 478, 13, 3.4, 6.0, 6, BROWN)
+# left arm: open paw waving the intruder in, toe beans showing
+path([(196, 640), (128, 566), (106, 500)], 62, INK)
+path([(196, 640), (128, 566), (106, 500)], 46, GOLD)
+for tx, ty in ((66, 438), (98, 420), (132, 430), (152, 458)):
+    circ(tx, ty, 19, INK); circ(tx, ty, 13, GOLD)
+circ(106, 478, 44, INK); circ(106, 478, 37, GOLD)
+ellipse(106, 488, 20, 16, PINK)
+for tx, ty in ((76, 458), (104, 450), (132, 458)):
+    ellipse(tx, ty, 8, 11, PINK)
+arc(58, 492, 30, 2.6, 4.4, 8, WHITE)   # wave motion
+arc(160, 398, 34, -0.6, 0.9, 8, WHITE)
 # right arm reaching to steady the ladder
 path([(404, 664), (500, 640), (566, 664)], 62, INK)
 path([(404, 664), (500, 640), (566, 664)], 46, GOLD)
 circ(574, 666, 36, INK); circ(574, 666, 29, GOLD)
-for fx in (552, 574, 596):
-    line(fx, 642, fx-4, 690, 7, BROWN)
+ellipse(574, 672, 15, 12, PINK)
+for tx, ty in ((552, 650), (574, 644), (596, 650)):
+    ellipse(tx, ty, 6, 8, PINK)
 # collar + tag (guard cue)
 arc(318, 560, 118, 0.25, 2.75, 30, RED, ry=86)
 circ(352, 640, 24, INK); circ(352, 640, 18, YEL); sparkle(352, 640, 11, C("c9930a"))
@@ -240,10 +246,10 @@ poly([(196, 356), (238, 262), (404, 244), (456, 340), (420, 372), (228, 384)], I
 poly([(208, 350), (246, 274), (398, 258), (442, 336), (414, 360), (236, 370)], BLUE)
 ellipse(452, 356, 78, 22, INK, rot=0.18); ellipse(452, 350, 70, 17, C("1d4478"), rot=0.18)
 circ(322, 306, 30, INK); circ(322, 306, 24, YEL); sparkle(322, 306, 15, C("c9930a"))
-# flashlight clamped in grin corner, aimed at jar
-poly([(408, 520), (470, 486), (492, 516), (432, 552)], INK)
-poly([(416, 518), (466, 492), (480, 512), (432, 540)], RED)
-ellipse(482, 502, 20, 26, INK, rot=0.6); ellipse(484, 502, 13, 18, YEL, rot=0.6)
+# headlamp strapped to the cap, helpfully lighting the cookie jar
+line(420, 322, 462, 332, 16, INK)
+circ(472, 334, 27, INK); circ(472, 334, 20, RED)
+circ(478, 334, 13, YEL); circ(482, 328, 5, WHITE)
 
 # ---------------- raccoon on the ladder ----------------
 # striped tail curling out behind
@@ -257,11 +263,14 @@ ellipse(664, 540, 46, 62, C("d7dde6"), rot=-0.25)
 # feet on rungs
 ol_ellipse(612, 614, 34, 20, DARK, rot=0.3)
 ol_ellipse(692, 596, 34, 20, DARK, rot=0.3)
-# loot sack bulging with cookies, slung on back
-ol_ellipse(566, 452, 62, 72, C("b07a45"), rot=0.3)
-cookie(548, 392, 26, 0.5); cookie(592, 402, 22, 1.9)
-path([(596, 414), (640, 470)], 14, BROWN)
-arc(566, 452, 44, 0.4, 2.2, 7, BROWN, ry=54)
+# loot sack bulging with cookies, slung low on the back
+ol_ellipse(548, 512, 66, 78, C("b07a45"), rot=0.25)
+cookie(522, 448, 27, 0.5); cookie(566, 456, 23, 1.9)
+poly([(528, 452), (556, 420), (584, 452)], INK)
+poly([(536, 450), (556, 430), (576, 450)], C("c98a4b"))
+path([(580, 470), (632, 510)], 14, BROWN)
+arc(548, 512, 46, 0.4, 2.2, 7, BROWN, ry=58)
+ellipse(524, 500, 16, 30, C("c98a4b"), rot=0.25)
 # arm stretched into jar / grabbing cookie
 path([(690, 478), (758, 430), (806, 386)], 40, INK)
 path([(690, 478), (758, 430), (806, 386)], 28, GREY)
@@ -290,8 +299,7 @@ for cx, cy in ((628, 486), (706, 486)):
 ellipse(600, 448, 16, 10, PINK, a=170); ellipse(738, 448, 16, 10, PINK, a=170)
 
 # crumbs + paw-print trail + joy marks
-for cx, cy, r in ((760, 640, 9), (812, 700, 7), (700, 760, 8), (880, 620, 6),
-                  (640, 840, 7), (920, 760, 8), (560, 780, 6)):
+for cx, cy, r in ((640, 840, 7), (920, 850, 8), (560, 860, 6), (760, 880, 7)):
     circ(cx, cy, r, COOKIE); circ(cx-3, cy-2, 3, CHOC)
 cookie(884, 884, 34, 1.3); cookie(790, 930, 26, 0.2)
 for cx, cy, rot in ((430, 946, 0.4), (520, 908, 0.2), (618, 952, 0.5)):
@@ -300,7 +308,7 @@ heart(128, 330, 26); heart(500, 250, 20); heart(958, 250, 18)
 sparkle(520, 150, 26); sparkle(966, 540, 22); sparkle(96, 560, 20)
 # soft vignette corners
 for cx, cy in ((0, 0), (W, 0), (0, W), (W, W)):
-    ellipse(cx, cy, 300, 300, C("0c1622"), a=36)
+    ellipse(cx, cy, 230, 230, C("0c1622"), a=20)
 
 # ---------------- write PNG (downsample 2x) ----------------
 raw = bytearray()
