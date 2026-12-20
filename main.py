@@ -167,12 +167,9 @@ cookie(812, 246, 30, 0.8)                       # one escaping the top
 ellipse(742, 404, 46, 16, INK); ellipse(742, 400, 40, 13, RED)   # lid on counter
 circ(742, 388, 11, INK); circ(742, 388, 8, YEL)
 # snack loot on counter: donut + cupcake beside the jar
-circ(978, 392, 27, INK); circ(978, 392, 22, C("e58bb1")); circ(978, 392, 9, CREAM)
-for dx, dy, col in ((-12, -7, WHITE), (10, -10, YEL), (3, 11, BLUE), (-7, 12, RED)):
-    line(978+dx, 392+dy, 984+dx, 396+dy, 5, col)
-poly([(596, 414), (608, 374), (648, 374), (660, 414)], INK)
-poly([(602, 410), (612, 380), (644, 380), (654, 410)], C("e0aa6a"))
-circ(628, 368, 26, INK); circ(628, 364, 21, C("fff3d6")); circ(628, 342, 11, RED)
+circ(970, 386, 31, INK); circ(970, 386, 26, C("e58bb1")); circ(970, 386, 10, CREAM)
+for dx, dy, col in ((-14, -8, WHITE), (12, -12, YEL), (4, 13, BLUE), (-8, 14, RED)):
+    line(970+dx, 386+dy, 976+dx, 390+dy, 5, col)
 cookie(706, 402, 24, 1.7)
 
 # ladder the dog is helpfully steadying
@@ -187,9 +184,9 @@ for t in (0.14, 0.32, 0.50, 0.68, 0.86):
 # wagging tail + motion arcs
 arc(150, 726, 104, -2.6, -1.15, 10, WHITE)
 arc(150, 726, 134, -2.55, -1.3, 10, WHITE)
-path([(200, 772), (116, 756), (70, 682)], 54, INK)
-path([(200, 772), (116, 756), (70, 682)], 40, GOLD)
-circ(68, 674, 26, INK); circ(68, 674, 20, CREAM)
+path([(204, 776), (118, 748), (72, 664)], 62, INK)
+path([(204, 776), (118, 748), (72, 664)], 47, GOLD)
+circ(70, 656, 29, INK); circ(70, 656, 22, CREAM)
 # legs / feet
 for lx in (238, 360):
     ol_ellipse(lx, 862, 52, 66, GOLDD)
@@ -264,13 +261,15 @@ ellipse(664, 540, 46, 62, C("d7dde6"), rot=-0.25)
 ol_ellipse(612, 614, 34, 20, DARK, rot=0.3)
 ol_ellipse(692, 596, 34, 20, DARK, rot=0.3)
 # loot sack bulging with cookies, slung low on the back
-ol_ellipse(548, 512, 66, 78, C("b07a45"), rot=0.25)
-cookie(522, 448, 27, 0.5); cookie(566, 456, 23, 1.9)
-poly([(528, 452), (556, 420), (584, 452)], INK)
-poly([(536, 450), (556, 430), (576, 450)], C("c98a4b"))
-path([(580, 470), (632, 510)], 14, BROWN)
-arc(548, 512, 46, 0.4, 2.2, 7, BROWN, ry=58)
-ellipse(524, 500, 16, 30, C("c98a4b"), rot=0.25)
+cookie(516, 452, 27, 0.5); cookie(556, 460, 23, 1.9)
+ol_ellipse(540, 532, 64, 74, C("b07a45"), rot=0.2)
+ellipse(548, 472, 34, 20, INK, rot=0.2); ellipse(548, 470, 27, 14, C("c98a4b"), rot=0.2)
+line(520, 486, 578, 492, 9, BROWN)                    # rope tie
+circ(580, 494, 10, BROWN)
+path([(578, 486), (634, 518)], 13, BROWN)             # shoulder strap
+rrect(502, 540, 40, 36, 6, C("8a5527"))               # patch
+line(502, 540, 542, 576, 4, C("e0aa6a")); line(542, 540, 502, 576, 4, C("e0aa6a"))
+ellipse(516, 516, 14, 28, C("c98a4b"), rot=0.2)
 # arm stretched into jar / grabbing cookie
 path([(690, 478), (758, 430), (806, 386)], 40, INK)
 path([(690, 478), (758, 430), (806, 386)], 28, GREY)
@@ -302,6 +301,9 @@ ellipse(600, 448, 16, 10, PINK, a=170); ellipse(738, 448, 16, 10, PINK, a=170)
 for cx, cy, r in ((640, 840, 7), (920, 850, 8), (560, 860, 6), (760, 880, 7)):
     circ(cx, cy, r, COOKIE); circ(cx-3, cy-2, 3, CHOC)
 cookie(884, 884, 34, 1.3); cookie(790, 930, 26, 0.2)
+cookie(712, 742, 24, 0.7)                       # one escaping down the ladder
+for mx in (688, 712, 736):
+    line(mx, 682, mx, 706, 7, WHITE)
 for cx, cy, rot in ((430, 946, 0.4), (520, 908, 0.2), (618, 952, 0.5)):
     paw_print(cx, cy, 1.0, FLOOR2, rot)
 heart(128, 330, 26); heart(500, 250, 20); heart(958, 250, 18)
